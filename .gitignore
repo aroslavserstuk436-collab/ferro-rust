@@ -1,0 +1,17 @@
+/target/
+/dist/
+/outputs/
+__pycache__/
+*.py[cod]
+*.pdb
+*.exe
+*.log
+*.tmp
+/.env
+/.env.*
+/.venv/
+/.idea/
+/.vs/
+/.vscode/
+Thumbs.db
+Desktop.ini

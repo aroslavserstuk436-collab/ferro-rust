@@ -1,0 +1,14 @@
+<svg class="streamlines" viewBox="0 0 1586 992" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="trace"><stop stop-color="#444" stop-opacity="0"/><stop offset=".26" stop-color="#a3a2a6" stop-opacity=".17"/><stop offset=".61" stop-color="#bcb9bc" stop-opacity=".42"/><stop offset=".89" stop-color="#a398a3" stop-opacity=".23"/><stop offset="1" stop-color="#e53948" stop-opacity=".4"/></linearGradient>
+  <linearGradient id="force" x2=".5" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#ed2940" stop-opacity=".22"/><stop offset="1" stop-color="#ed2940" stop-opacity=".72"/></linearGradient>
+  <g id="flux">
+   <path d="M64 211C198 77 443 136 506 285"/>
+   <path d="M139 308C244 132 444 195 492 305" opacity=".81"/>
+   <path d="M313 365C345 272 416 241 484 307" opacity=".6"/>
+   <path d="M383 358C398 299 449 294 484 335" opacity=".57"/>
+  </g>
+ </defs>
+ <g stroke="url(#trace)" stroke-width="1.05"><use href="#flux"/><use href="#flux" transform="translate(1594 0) scale(-1 1)"/></g>
+ <g class="flow" stroke="url(#force)" stroke-width="1.6" stroke-dasharray="57 740"><use href="#flux"/><use href="#flux" transform="translate(1594 0) scale(-1 1)"/></g>
+</svg>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; media-src 'none'; script-src 'unsafe-inline'; worker-src blob:; connect-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>FERRO</title>
+<style>@@css</style>
+</head>
+<body data-page="convert">
+<div id="scene" aria-hidden="true">
+ <div class="aura"></div>
+ <div id="field">
+  <div id="ring"><b></b><b></b><b></b><b></b></div>
+  @@lines
+ </div>
+ <canvas id="fluid"></canvas>
+ <div id="fieldWake"></div>
+ <div class="shade"></div>
+</div>
+<header id="caption">
+ <div id="brand">@@mark<div class="wordmark"><svg viewBox="0 0 125 20" fill="none" stroke="currentColor" stroke-width="2.45"><path d="M2 19V2H19M2 10H16M44 2H27V18H44M27 10H42M52 19V2H64A4.6 4.6 0 0 1 64 11.2H52M61 11.2L69 19M78 19V2H90A4.6 4.6 0 0 1 90 11.2H78M87 11.2L95 19"/><rect x="102.5" y="2" width="20.7" height="16" rx="8"/></svg><span>FILE CONVERTER</span></div></div>
+ <nav><button data-nav="convert" class="on"><span data-t="convert">Convert</span></button>
+ <button data-nav="queue"><span data-t="queue">Queue</span><span id="count">0</span></button>
+ <button data-nav="history"><span data-t="history">History</span></button></nav>
+ <div id="windows"><button data-win="min" data-tip="min" data-i="min"></button><button data-win="max" data-tip="max" data-i="max"></button><button data-win="close" data-tip="close" data-i="close"></button></div>
+</header>
+<main id="converter">
+ <div id="source" class="dial"><span data-t="from">From</span><button class="chrome" id="from" data-act="from" aria-haspopup="dialog"></button></div>
+ <div id="destination" class="dial"><span data-t="to">To</span><button class="chrome" id="to" data-act="to" aria-haspopup="dialog"></button></div>
+ <button class="well" id="well" data-act="add" data-tip="addTitle">
+  <svg class="upload" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="43" height="43" rx="5" stroke="currentColor" stroke-dasharray="11 4 2 4" stroke-width="1.45" opacity=".8"/><path d="M24 33V14M16 21L24 13L32 21" stroke="white" stroke-width="2"/></svg>
+  <span id="dropTitle" data-t="drop">Drop files here</span>
+  <small id="dropSub" data-t="orClick">or click to add</small>
+ </button>
+ <div aria-hidden="true" class="ruler"><b></b><b></b><b></b></div>
+ <div id="tray"></div>
+</main>
+<main id="collection" hidden></main>
+<button id="convert" data-act="convert"><span></span></button>
+<footer><div id="tools">
+ <button data-act="settings" data-tip="settings" data-i="settings"></button>
+ <button data-act="batch" data-tip="batch" data-i="sliders"></button>
+ <button data-act="folder" id="quickFolder" data-i="folder"></button>
+ </div>
+ <button id="summary" data-nav="queue"></button>
+</footer>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" aria-live="polite" role="status"></div>
+<script>@@js</script>
+</body></html>
