@@ -90,14 +90,59 @@ function readForm(){
  }
  return result
 }
+let appVersion='',updateInfo=null;
+function updateMessage(){
+ const {state,version,percent}=updateInfo||{state:config.autoUpdates?'idle':'disabled'};
+ const target=version&&['ready','downloading','installed'].includes(state)?'FERRO '+version+' · ':'';
+ const progress=state==='downloading'?(percent==null?'…':' · '+percent+'%'):'';
+ return target+tr('update_'+state)+progress
+}
+function renderUpdate(){
+ const section=modal.querySelector('.updates');
+ if(!section)return;
+ const state=updateInfo?.state;
+ const progress=section.querySelector('progress');
+ const status=section.querySelector('[role=status]');
+ const busy=state==='checking'||state==='downloading';
+ status.textContent=updateMessage();
+ status.classList.toggle('issue',['auth','blocked','failed','offline'].includes(state));
+ section.querySelector('button').disabled=busy||state==='ready';
+ progress.hidden=state!=='downloading'||updateInfo.percent==null;
+ if(!progress.hidden)progress.value=updateInfo.percent
+}
+function receiveUpdate(m){
+ if(!Object.hasOwn(copy,'update_'+m.state))return;
+ const previous=updateInfo;
+ updateInfo={state:m.state,version:m.version,percent:Number.isFinite(m.percent)?Math.max(0,Math.min(100,Math.round(m.percent))):null};
+ if(modal.open){renderUpdate();return}
+ const error=['auth','blocked','failed','offline'].includes(m.state);
+ if(m.state==='ready'||m.state==='installed'){
+   if(previous?.state!==m.state||previous?.version!==m.version)toast(updateMessage())
+ }else if(m.manual&&(error||m.state==='latest'))toast(updateMessage(),error)
+}
+function checkUpdate(){
+ receiveUpdate({state:'checking'});
+ post('checkUpdate')
+}
 function settings(){
  dialog(tr('settings'),field('lang','language',config.lang,[['en','English'],['uk','Українська']])
   +field('mode','graphics',config.mode,[['ultra','Ultra'],['balanced','Balanced'],['minimal','Minimal']])
   +field('reduced','reduce',config.reduced,null,'reduceHelp')
-  +field('history','keep',config.history,null,'keepHelp')+actions('preferences'));
+  +field('history','keep',config.history,null,'keepHelp')
+  +field('autoUpdates','autoUpdates',config.autoUpdates,null,'autoUpdatesHelp')
+  +`<div class="updates between">
+    <div class="grow"><b>FERRO ${esc(appVersion)}</b>
+      <p role="status" aria-atomic="true"></p>
+      <progress hidden max="100" aria-label="${tr('update_downloading')}"></progress>
+    </div>
+    ${soft('','checkUpdate','checkUpdate')}
+  </div>`+actions('preferences'));
+ renderUpdate();
 }
 function applyPreferences(){
+ const wasAutomatic=config.autoUpdates;
  Object.assign(config,readForm());
+ if(wasAutomatic!==config.autoUpdates&&!['checking','downloading','ready'].includes(updateInfo?.state))updateInfo=null;
  if(!config.history)historyRows=[];
  setMotion();save();dismiss();localize();render();
  toast(tr('saved'))

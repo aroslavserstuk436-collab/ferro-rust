@@ -26,6 +26,8 @@ pub const EXIT: u32 = WM_APP + 2;
 pub enum Event {
     Command(Value),
     Worker(Value),
+    Update(Value),
+    PeriodicCheck,
     Installed(std::io::Result<std::path::PathBuf>),
 }
 

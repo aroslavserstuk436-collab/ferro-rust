@@ -3,9 +3,12 @@ mod archives;
 mod binary;
 mod bundle;
 mod engine;
+mod github;
 mod media;
 mod pictures;
 mod subtitles;
+mod transport;
+mod update;
 mod window;
 
 mod app;
@@ -19,6 +22,9 @@ use windows::{
 
 fn ui() -> Result<(), Box<dyn std::error::Error>> {
     let home = bundle::home()?;
+    if update::handoff(&home) {
+        return Ok(());
+    }
     let hwnd = window::create()?;
     let (tx, rx) = mpsc::channel();
     let events = window::Channel::new(hwnd, tx);

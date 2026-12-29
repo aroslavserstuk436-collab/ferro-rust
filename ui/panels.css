@@ -77,6 +77,14 @@ body[data-page=history] #convert{display:none}
 .switch:checked:after{transform:translateX(1.33em);background:white}
 .switch:checked:hover:after{transform:translateX(1.23em)}
 .switch:disabled{opacity:.36;pointer-events:none}
+.updates{gap:1.1em;padding:.9em 1em;border:1px solid var(--border);border-radius:1em;background:#0003;font-size:.94em}
+.updates b{font-weight:550;font-variant-numeric:tabular-nums;letter-spacing:.055em}
+.updates [role=status]{font-size:.94em;line-height:1.46;color:#b3b1b6;overflow-wrap:anywhere;margin-top:.24em}
+.updates .issue[role=status]{color:#ffb5bb}
+.updates progress{display:block;width:100%;height:.35em;margin:.7em 0 .2em;border-radius:1em;overflow:hidden}
+.updates progress::-webkit-progress-bar{background:#ffffff1a}
+.updates progress::-webkit-progress-value{background:linear-gradient(90deg,#bc0016,#ff4657)}
+.updates button{font-size:.96em;flex:none}
 input[type=range]{max-width:11em;cursor:pointer;accent-color:#fe2840}
 .actions{justify-content:flex-end;margin-top:1.25em;position:relative}
 .actions .line{margin-right:auto}

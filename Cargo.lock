@@ -155,7 +155,7 @@ dependencies = [
 
 [[package]]
 name = "ferro"
-version = "3.0.0"
+version = "3.1.0"
 dependencies = [
  "base64",
  "encoding_rs",

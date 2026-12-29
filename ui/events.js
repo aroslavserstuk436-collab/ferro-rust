@@ -8,6 +8,7 @@ document.addEventListener('click',e=>{
  switch(d.act){
  case 'add':chooseFiles();break;
  case 'settings':settings();break;
+ case 'checkUpdate':checkUpdate();break;
  case 'batch':editor();break;
  case 'dismiss':dismiss();break;
  case 'preferences':applyPreferences();break;
@@ -97,8 +98,10 @@ host.addEventListener('message',({data:m})=>{
   routes=Object.assign(Object.create(null),m.catalog.routes);kinds=Object.assign(Object.create(null),m.catalog.kinds);
   for(const k of Object.keys(config))if(m.config[k]!=null)config[k]=m.config[k];
   historyRows=m.config.historyRows||[];folder=m.folder;nativeDrag=m.nativeDrag;
+  appVersion=m.version||'';
   localize();setMotion();render();break;
  case 'add':receive(m.rows);break;
+ case 'update':receiveUpdate(m);break;
  case 'folder':folder=m.folder;save();render();toast(tr('folder')+' · '+(folder||tr('beside')));break;
  case 'progress':progress(m);break;
  case 'result':result(m);break;

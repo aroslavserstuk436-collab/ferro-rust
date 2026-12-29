@@ -45,6 +45,7 @@ pub struct App {
     pending: Option<Value>,
     running: Option<jobs::Running>,
     closing: bool,
+    updater: crate::update::Updater,
 }
 
 impl App {
@@ -81,7 +82,11 @@ impl App {
             pending: None,
             running: None,
             closing: false,
+            updater: Default::default(),
         }
+    }
+    fn automatic(&self) -> bool {
+        self.config["autoUpdates"] != false
     }
     fn uk(&self) -> bool {
         self.config["lang"] == "uk"
@@ -110,7 +115,15 @@ impl App {
                 }
             }
         }
+        let previously_auto = self.automatic();
         self.config = config.clone();
+        if previously_auto != self.automatic() {
+            if self.automatic() {
+                self.updater.start(&self.home, self.events.clone(), false);
+            } else if self.updater.disable() {
+                self.send(json!({"type":"update","state":"disabled","manual":false}));
+            }
+        }
         config["_outputs"] = json!(trusted);
         let temp = self
             .home
@@ -290,6 +303,16 @@ impl App {
                 }
                 self.send(msg)
             }
+            Event::Update(msg) => {
+                if self.updater.process(&msg) {
+                    self.send(msg)
+                }
+            }
+            Event::PeriodicCheck => {
+                if self.automatic() && !self.closing {
+                    self.updater.start(&self.home, self.events.clone(), false)
+                }
+            }
             Event::Installed(rt) => {
                 if let Err(e) = &rt {
                     self.warn(&format!(
@@ -319,10 +342,18 @@ impl App {
                 {
                     self.folder = self.home.to_string_lossy().into_owned();
                 }
-                self.send(json!({"type":"init","catalog":&*CATALOG,"config":self.config,"folder":self.folder,"nativeDrag":self.native_drag}));
+                self.send(json!({"type":"init","catalog":&*CATALOG,"config":self.config,"folder":self.folder,"nativeDrag":self.native_drag,"version":crate::update::CURRENT}));
+                if crate::update::just_updated(&self.home) {
+                    self.send(json!({"type":"update","state":"installed","manual":false,"version":crate::update::CURRENT}));
+                }
+                self.updater.schedule(self.events.clone());
+                if self.automatic() {
+                    self.updater.start(&self.home, self.events.clone(), false)
+                }
                 let paths = std::env::args_os().skip(1).map(PathBuf::from).collect();
                 self.add(paths, "", "")
             }
+            "checkUpdate" => self.updater.start(&self.home, self.events.clone(), true),
             "window" => window::action(self.hwnd, field(&m, "action")),
             "pick" | "folder" if action == "pick" || !self.busy() => {
                 match shell::pick(self.hwnd, action == "folder", from, self.uk()) {

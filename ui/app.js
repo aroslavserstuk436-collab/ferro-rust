@@ -1,7 +1,7 @@
 const host=window.chrome.webview;
 const post=(type,fields={})=>host.postMessage({type,...fields});
 const modal=$('#modal'), tray=$('#tray'),collection=$('#collection');
-const config={lang:'en',mode:'balanced',reduced:matchMedia('(prefers-reduced-motion:reduce)').matches,history:true,quality:90,bitrate:192,height:0,scale:100};
+const config={lang:'en',mode:'balanced',reduced:matchMedia('(prefers-reduced-motion:reduce)').matches,history:true,autoUpdates:true,quality:90,bitrate:192,height:0,scale:100};
 let queue=[],historyRows=[],running=false,cancel=false,active=null,folder='',page='convert',source='mp4',preferred={mp4:'mkv'},filter='',nativeDrag=false,hidden=false,toastTimer;
 let routes=Object.create(null),kinds=Object.create(null);
 const fluid=new FerroFluid($('#fluid'));
